@@ -1,0 +1,306 @@
+@use '../../styles/variables.scss' as *;
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: $z-index-modal;
+  padding: $spacing-md;
+}
+
+.modalContent {
+  background-color: $color-surface;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1px solid $color-border;
+  position: sticky;
+  top: 0;
+  background-color: $color-surface;
+  z-index: 10;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+
+  .titleArea {
+    display: flex;
+    align-items: baseline;
+    gap: $spacing-sm;
+
+    h2 {
+      font-size: $font-size-lg;
+      margin: 0;
+      color: $color-text-primary;
+    }
+    .code {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+    }
+    .badge {
+      background-color: rgba(59, 130, 246, 0.1);
+      color: $color-primary-light;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+  }
+
+  .closeBtn {
+    color: $color-text-secondary;
+    padding: 4px;
+    border-radius: 4px;
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+      color: $color-text-primary;
+    }
+  }
+}
+
+.priceSection {
+  padding: $spacing-lg;
+  padding-bottom: $spacing-sm;
+
+  .currentPrice {
+    font-size: $font-size-xxl;
+    font-weight: 700;
+    color: $color-text-primary;
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+
+    .changeInfo {
+      font-size: $font-size-base;
+      font-weight: 600;
+      &.up { color: $color-success; }
+      &.down { color: $color-danger; }
+    }
+  }
+}
+
+.insightSection {
+  padding: $spacing-md $spacing-lg;
+  background-color: rgba(241, 245, 249, 0.5); // Very light gray background
+  border-top: 1px solid $color-border;
+  border-bottom: 1px solid $color-border;
+
+  .insightHeader {
+    margin-bottom: $spacing-sm;
+    h3 {
+      font-size: $font-size-base;
+      color: $color-primary-light;
+      margin-bottom: 4px;
+    }
+    p {
+      font-size: $font-size-lg;
+      font-weight: 600;
+      color: $color-text-primary;
+    }
+  }
+
+  .cardsWrapper {
+    display: flex;
+    gap: $spacing-md;
+    overflow-x: auto;
+    padding-bottom: $spacing-sm;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      height: 6px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+  }
+
+  .insightCard {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+    background: linear-gradient(145deg, #2c3e50, #1a252f);
+    color: white;
+    padding: $spacing-md;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    .cardTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .badge {
+        background-color: rgba(255, 215, 0, 0.2);
+        color: #ffd700;
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 215, 0, 0.4);
+      }
+      .counter {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+    }
+
+    .cardBody {
+      font-size: $font-size-base;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+  }
+
+  .basisDataBox {
+    margin-top: $spacing-md;
+    background-color: white;
+    border-radius: 12px;
+    border: 1px solid $color-border;
+    overflow: hidden;
+
+    .basisHeader {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      padding: $spacing-sm $spacing-md;
+      background-color: rgba(59, 130, 246, 0.05);
+      border-bottom: 1px solid $color-border;
+      color: $color-primary-light;
+      font-weight: 600;
+      font-size: $font-size-sm;
+    }
+
+    .basisList {
+      padding: $spacing-sm $spacing-md;
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+
+      .basisItem {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: $font-size-sm;
+
+        .basisLabel {
+          color: $color-text-secondary;
+        }
+        .basisValue {
+          font-weight: 600;
+          color: $color-text-primary;
+        }
+      }
+    }
+  }
+}
+
+.chartSection {
+  padding: $spacing-md $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
+  .chartFilters {
+    display: flex;
+    gap: 4px;
+    background-color: rgba(0, 0, 0, 0.03);
+    padding: 4px;
+    border-radius: 8px;
+    align-self: flex-start;
+
+    .filterBtn {
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: $color-text-secondary;
+      border-radius: 6px;
+      transition: all 0.2s;
+
+      &:hover {
+        color: $color-text-primary;
+      }
+
+      &.active {
+        background-color: white;
+        color: $color-primary-light;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+    }
+  }
+
+  .chartContainer {
+    height: 200px;
+    width: 100%;
+  }
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+  padding: 0 $spacing-lg $spacing-lg;
+
+  .infoItem {
+    display: flex;
+    justify-content: space-between;
+    font-size: $font-size-sm;
+    
+    .label {
+      color: $color-text-secondary;
+    }
+    .value {
+      font-weight: 600;
+      color: $color-text-primary;
+    }
+  }
+}
+
+.actionSection {
+  padding: $spacing-lg;
+  border-top: 1px solid $color-border;
+  display: flex;
+  gap: $spacing-sm;
+
+  button {
+    flex: 1;
+    padding: $spacing-sm;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: $font-size-base;
+    transition: background-color 0.2s;
+
+    &.primaryBtn {
+      background-color: $color-success;
+      color: white;
+      &:hover { background-color: darken(#10b981, 10%); }
+    }
+
+    &.secondaryBtn {
+      background-color: transparent;
+      color: $color-danger;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      &:hover { background-color: rgba(239, 68, 68, 0.05); }
+    }
+  }
+}

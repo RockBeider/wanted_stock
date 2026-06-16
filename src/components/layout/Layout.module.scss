@@ -1,0 +1,68 @@
+@use '../../styles/variables.scss' as *;
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-index-nav;
+  background: $blur-background;
+  backdrop-filter: $backdrop-filter-default;
+  border-bottom: 1px solid $color-border;
+  padding: $spacing-md $spacing-lg;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .logo {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $color-primary-light;
+  }
+
+  .menu {
+    display: flex;
+    gap: $spacing-lg;
+
+    a {
+      font-size: $font-size-base;
+      font-weight: 500;
+      transition: color 0.2s;
+
+      &:hover {
+        color: $color-primary-light;
+      }
+    }
+  }
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-lg;
+}
+
+.footer {
+  background-color: $color-surface;
+  border-top: 1px solid $color-border;
+  padding: $spacing-xl $spacing-lg;
+  text-align: center;
+  margin-top: auto;
+}
+
+.disclaimer {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: 1.6;
+}

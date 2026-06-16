@@ -1,0 +1,99 @@
+@use '../styles/variables.scss' as *;
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.header {
+  h1 {
+    font-size: $font-size-xxl;
+    margin-bottom: $spacing-sm;
+  }
+  p {
+    color: $color-text-secondary;
+  }
+}
+
+.section {
+  background-color: $color-surface;
+  border-radius: 12px;
+  padding: $spacing-lg;
+  border: 1px solid $color-border;
+
+  h2 {
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-md;
+    color: $color-primary-light;
+  }
+}
+
+.stockList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.stockItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 8px;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+
+  .stockInfo {
+    display: flex;
+    flex-direction: column;
+
+    .stockName {
+      font-weight: 600;
+      font-size: $font-size-base;
+    }
+    .stockCode {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+    }
+  }
+
+  .stockPrice {
+    text-align: right;
+
+    .price {
+      font-weight: 600;
+      font-size: $font-size-base;
+    }
+    .change {
+      font-size: $font-size-sm;
+      &.up {
+        color: $color-success;
+      }
+      &.down {
+        color: $color-danger;
+      }
+    }
+  }
+}
+
+.upgradeMessage {
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background-color: rgba(59, 130, 246, 0.1); // primary-light with opacity
+  border: 1px dashed $color-primary-light;
+  border-radius: 8px;
+  text-align: center;
+  color: $color-text-primary;
+
+  a {
+    color: $color-primary-light;
+    font-weight: 600;
+    margin-left: $spacing-sm;
+    text-decoration: underline;
+  }
+}

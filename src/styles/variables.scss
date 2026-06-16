@@ -1,0 +1,40 @@
+// src/styles/variables.scss
+
+// Colors
+$color-primary: #1d4ed8; // 진한 파란색 계열 (신뢰감)
+$color-primary-light: #2563eb; // 강조용 파란색
+$color-background: #f1f5f9; // 라이트 모드 배경
+$color-surface: #ffffff; // 카드 또는 섹션 배경
+$color-text-primary: #0f172a; // 주 텍스트 (명도 대비 준수)
+$color-text-secondary: #475569; // 보조 텍스트
+$color-border: #e2e8f0; // 테두리 색상
+$color-danger: #ef4444; // 위험/경고 (매도)
+$color-success: #10b981; // 성공/긍정 (매수)
+
+// Blur / Glassmorphism effects
+$blur-background: rgba(255, 255, 255, 0.8);
+$backdrop-filter-default: blur(12px);
+
+// Typography
+$font-family-base: 'Inter', 'Noto Sans KR', sans-serif;
+$font-size-base: 16px;
+$font-size-sm: 14px;
+$font-size-lg: 18px;
+$font-size-xl: 24px;
+$font-size-xxl: 32px;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// Breakpoints for Responsive Design
+$breakpoint-mobile: 768px;
+$breakpoint-tablet: 1024px;
+
+// Z-index
+$z-index-nav: 1000;
+$z-index-modal: 2000;
